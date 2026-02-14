@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RamazanCraft</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:url("arka.jpg") no-repeat center center fixed;
+background-size:cover;
+color:white;
+}
+
+/* karartma efekti */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+z-index:-1;
+}
+
+/* üst bar */
+.topbar{
+position:absolute;
+top:20px;
+right:30px;
+}
+
+.market-btn{
+padding:12px 25px;
+background:#00ffe1;
+border:none;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 15px #00ffe1;
+}
+
+.market-btn:hover{
+background:white;
+}
+
+/* ana sayfa */
+.main{
+text-align:center;
+margin-top:120px;
+}
+
+h1{
+font-size:60px;
+color:#00ffe1;
+text-shadow:0 0 25px #00ffe1;
+}
+
+.alt{
+color:white;
+font-size:22px;
+margin-top:10px;
+font-weight:bold;
+}
+
+/* panel */
+.panel{
+margin:40px auto;
+width:360px;
+background:rgba(0,0,0,0.85);
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 25px #00ffe1;
+}
+
+button{
+margin:5px;
+padding:12px 18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* market */
+#market{
+display:none;
+text-align:center;
+padding-top:80px;
+}
+
+.card{
+display:inline-block;
+width:260px;
+margin:20px;
+background:rgba(0,0,0,0.85);
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 15px #00ffe1;
+}
+
+.buy{
+background:#00ffe1;
+}
+
+.buy:hover{
+background:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- sağ üst -->
+<div class="topbar">
+<button class="market-btn" onclick="marketAc()">MARKET</button>
+</div>
+
+<!-- ANA -->
+<div id="anasayfa" class="main">
+
+<h1>TÜRKİYENİN EN İYİ SUNUCUSU</h1>
+
+<div class="alt">
+Lagsız deneyim • Saygılı chat • Saygılı oyuncu<br>
+Sakin bir sunucu mu arıyorsun? Tam yerine geldin!
+</div>
+
+<div class="panel">
+<h2>Sunucu Durumu</h2>
+<p style="color:red;font-size:25px;">BAKIMDA</p>
+
+<p><b>IP:</b> ramazancraft.servebeer.com</p>
+
+<button onclick="kopyalaIP()">IP Kopyala</button>
+
+<a href="https://discord.gg/krZcTDWAh9" target="_blank">
+<button>Discord</button>
+</a>
+
+</div>
+</div>
+
+<!-- MARKET -->
+<div id="market">
+
+<h1>MARKET</h1>
+<button onclick="geri()">← Geri</button>
+
+<br><br>
+
+<div class="card">
+<h2>VIP</h2>
+<p>50 TL</p>
+<p>VIP Kiti</p>
+<p>Ekstra avantaj</p>
+<p>VIP Tag</p>
+<button class="buy" onclick="satinal()">Satın Al</button>
+</div>
+
+<div class="card">
+<h2>VIP+</h2>
+<p>100 TL</p>
+<p>Kraliyet kit</p>
+<p>Oyun içi para</p>
+<p>Plus kazma</p>
+<button class="buy" onclick="satinal()">Satın Al</button>
+</div>
+
+<div class="card">
+<h2>MVIP</h2>
+<p>150 TL</p>
+<p>MVIP kit</p>
+<p>Totem</p>
+<p>Şans bloğu</p>
+<p>Preset eşyalar</p>
+<button class="buy" onclick="satinal()">Satın Al</button>
+</div>
+
+</div>
+
+<script>
+function kopyalaIP(){
+navigator.clipboard.writeText("ramazancraft.servebeer.com");
+alert("IP kopyalandı!");
+}
+
+function satinal(){
+alert("Üyelikler Instagram @darkkarnap üzerinden alınacaktır");
+}
+
+function marketAc(){
+document.getElementById("anasayfa").style.display="none";
+document.getElementById("market").style.display="block";
+}
+
+function geri(){
+document.getElementById("anasayfa").style.display="block";
+document.getElementById("market").style.display="none";
+}
+</script>
+
+</body>
+</html>
